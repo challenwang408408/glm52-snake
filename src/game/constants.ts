@@ -4,10 +4,10 @@ export const GRID = 20
 export const CELL = 20
 export const BOARD = GRID * CELL
 
-export const INIT_SPEED = 150
-export const MIN_SPEED = 60
-export const SPEED_STEP = 8
-export const SPEED_EVERY = 4
+export const INIT_SPEED = 170
+export const MIN_SPEED = 90
+export const SPEED_STEP = 5
+export const SPEED_EVERY = 5
 
 export const GOLD_CHANCE = 0.25
 export const GOLD_TTL = 8000

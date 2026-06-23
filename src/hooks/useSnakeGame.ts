@@ -70,8 +70,12 @@ function opposite(a: Dir, b: Dir) {
   return a.x === -b.x && a.y === -b.y && (a.x !== 0 || a.y !== 0)
 }
 
-const speedFor = (s: number) =>
-  Math.max(MIN_SPEED, INIT_SPEED - Math.floor(s / SPEED_EVERY) * SPEED_STEP)
+const wrap = (v: number) => (v + GRID) % GRID
+
+const speedForLength = (length: number) => {
+  const growth = Math.max(0, length - START_SNAKE.length)
+  return Math.max(MIN_SPEED, INIT_SPEED - Math.floor(growth / SPEED_EVERY) * SPEED_STEP)
+}
 
 export function useSnakeGame() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -292,12 +296,7 @@ export function useSnakeGame() {
     if (!sameDir(next, dirRef.current)) dirRef.current = next
     const dir = dirRef.current
     const head = snake[0]
-    const newHead = { x: head.x + dir.x, y: head.y + dir.y }
-
-    if (newHead.x < 0 || newHead.x >= GRID || newHead.y < 0 || newHead.y >= GRID) {
-      die('wall')
-      return
-    }
+    const newHead = { x: wrap(head.x + dir.x), y: wrap(head.y + dir.y) }
     if (snake.some((p, i) => i < snake.length - 1 && p.x === newHead.x && p.y === newHead.y)) {
       die('self')
       return
@@ -409,7 +408,7 @@ export function useSnakeGame() {
         return
       }
       if (lastTickRef.current === 0) lastTickRef.current = ts
-      if (ts - lastTickRef.current >= speedFor(scoreRef.current)) {
+      if (ts - lastTickRef.current >= speedForLength(snakeRef.current.length)) {
         lastTickRef.current = ts
         tick()
       }
